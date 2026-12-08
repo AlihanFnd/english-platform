@@ -732,6 +732,7 @@ gerekiyorsa kökenler ayrı bir ortam değişkeniyle tek tek eklenmeli.
 | Konu | Not |
 |---|---|
 | HTTPS zorlaması | ✅ KURAL-11: üretimde `UseHsts()` + `UseHttpsRedirection()` açık, hedef port (443) **açıkça** verildi (verilmezse yönlendirme sessizce hiç çalışmaz). `UseForwardedHeaders` proxy arkasındaki sonsuz döngüyü engelliyor |
+| Next.js kritik açıkları | ✅ 2026-12-08: iki istemci Next 16.3.5 → **16.5.1** (16.0–16.4.4 aralığında kimlik doğrulamasız uzaktan kod çalıştırma, SSRF, önbellek zehirleme). Dolaylı bağımlılıklar `npm audit fix` ile (cross-spawn, brace-expansion, source-map-js, zod, sharp). Eski kilit dosyasında critical 2 / high 4 → yenisinde 0 / 0. Kapı: `18-tedarik.sh` |
 | CSP `connect-src` | ✅ 2026-12-08: canlıda yalnızca `'self'` + `NEXT_PUBLIC_API_URL`. Önceden üretimde de `http://localhost:5001`, `127.0.0.1`, `192.168.1.37` (LAN) ve sınırsız `ws:`/`wss:` açıktı — XSS anında veri herhangi bir WebSocket sunucusuna kaçırılabilirdi. Bunlar artık yalnızca geliştirmede (`isDev`). Kapı: `11-tarayici.sh` 8b — grep değil, `cspUret()`'i `NODE_ENV=production` ile çalıştırıp ölçer |
 | CORS / Host başlığı | ✅ KURAL-13: köken beyaz listesi `GuvenilirKokenler` ile tek kaynaktan; üretimde `CorsOrigins` zorunlu, joker ve `http://` reddediliyor. `AllowedHosts` artık koddan geliyor. Kapı: `13-koken.sh` |
 | Prompt injection | Kullanıcı PDF içeriği doğrudan Groq prompt'una ekleniyor. Etki sınırlı (çıktı sadece gösteriliyor) ama model yanıltılabilir |

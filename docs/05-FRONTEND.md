@@ -1,6 +1,6 @@
 # 05 — Kullanıcı Arayüzü (`frontend/`)
 
-**Next.js 16.3.2 (App Router)** · **React 19.2.4** · **Tailwind CSS v4** · **TypeScript 5**
+**Next.js 16.5.1 (App Router)** · **React 19.2.4** · **Tailwind CSS v4** · **TypeScript 5**
 
 Bağımlılıklar: `lucide-react` (ikonlar), `tesseract.js` (tarayıcıda OCR),
 `@tesseract.js-data/eng` (dil verisi — geliştirme bağımlılığı, derlemede `public/` altına

@@ -1,6 +1,6 @@
 # 06 — Yönetici Paneli (`admin-panel/`)
 
-**Next.js 16.3.2 (App Router)** · **React 19.2.4** · **Tailwind CSS v4** · Port **3001**
+**Next.js 16.5.1 (App Router)** · **React 19.2.4** · **Tailwind CSS v4** · Port **3001**
 
 > ✅ Derleme kapıları **AÇIK**. `eslint.ignoreDuringBuilds` ve `typescript.ignoreBuildErrors`
 > kaldırıldı; `next build` artık tip hatasında kırılır. KURAL-11'de pdf.js paketten
@@ -179,4 +179,4 @@ Tek paylaşılan bileşen. Sağladığı:
 | 7 | Kitap listesine `pageCount` ekle (backend + panel) | Sayfa modundaki kitaplar boş görünüyor |
 | 8 | Seviye/kategori listesini tek kaynağa taşı | frontend ile senkron değil |
 | 9 | Kullanıcı silme düğmesi ekle | Backend ucu var, arayüz yok |
-| 10 | ~~React 18 → 19, Next 14 → 16~~ | ✅ Yapılmış (16.3.2 / 19.2.4) |
+| 10 | ~~React 18 → 19, Next 14 → 16~~ | ✅ Yapılmış (16.5.1 / 19.2.4) |
