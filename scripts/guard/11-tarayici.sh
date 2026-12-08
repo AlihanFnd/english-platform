@@ -143,6 +143,24 @@ done
 n=$(printf '%s' "$eksik" | grep -c . || true)
 ihlal_bildir "nonce zinciri kopuk" "$n" "$eksik"
 
+# ── 8b. Canlı CSP'de connect-src yalnızca 'self' + API ─────────
+# Grep değil, kodu ÜRETİM ortamıyla çalıştırarak ölçer. Yerel/LAN adresleri ve
+# sınırsız ws:/wss: canlıya sızarsa XSS anında veri her sunucuya kaçırılabilir.
+TEST_API="https://api.kapi-testi.invalid"
+cikti=""
+for dosya in "$FE_BASLIK" "$AD_BASLIK"; do
+  fazla="$(NODE_ENV=production NEXT_PUBLIC_API_URL="$TEST_API" node --input-type=module -e '
+    const { pathToFileURL } = await import("node:url");
+    const { cspUret } = await import(pathToFileURL(process.argv[1]).href);
+    const c = cspUret("n").split("; ").find(d => d.startsWith("connect-src "));
+    if (!c) { console.log("connect-src yok"); process.exit(0); }
+    console.log(c.split(/\s+/).slice(1).filter(k => k !== "\x27self\x27" && k !== process.argv[2]).join(" "));
+  ' "$PROJE_KOK/$dosya" "$TEST_API" 2>&1)"
+  [ -n "$fazla" ] && cikti="${cikti}${dosya}: ${fazla}"$'\n'
+done
+n=$(printf '%s' "$cikti" | grep -c . || true)
+ihlal_bildir "canlı CSP connect-src fazla izinli" "$n" "$cikti"
+
 # ── 9. localStorage.clear() aşırı geniş temizlik ───────────────
 cikti="$(depoda_ara 'localStorage\.clear\(\)' 'frontend/**' 'admin-panel/**' | yorumsuz)"
 n=$(printf '%s' "$cikti" | grep -c . || true)

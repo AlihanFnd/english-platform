@@ -37,6 +37,12 @@ export function cspUret(nonce) {
     "'wasm-unsafe-eval'",
     ...(isDev ? ["'unsafe-eval'"] : []),
   ].join(" ");
+  // Yerel/LAN backend (telefondan test) ve ws:/wss: (Next sıcak yenileme) yalnızca geliştirmede.
+  const connectSrc = [
+    "'self'",
+    api,
+    ...(isDev ? ["http://localhost:5001", "http://127.0.0.1:5001", "http://192.168.1.37:5001", "ws:", "wss:"] : []),
+  ].join(" ");
 
   return [
     "default-src 'self'",
@@ -45,7 +51,7 @@ export function cspUret(nonce) {
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
     "worker-src 'self' blob:",
-    `connect-src 'self' ${api} http://localhost:5001 http://127.0.0.1:5001 http://192.168.1.37:5001 ws: wss:`,
+    `connect-src ${connectSrc}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
