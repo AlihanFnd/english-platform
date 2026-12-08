@@ -122,7 +122,9 @@ Yeni dosyalar (02'de yok): `TopluEkleModal.tsx` 694 · `dosyaAyristirici.ts` 566
 - **Durum ekranları:** yükleniyor / hata / boş durum bileşenleri her ekranda.
 - **Toplu içe aktarma:** Word/Excel/metinden kelime ve cümle.
 - **Güvenlik iskeleti:** jeton SecureStore'da, tek HTTP kapısı, 401'de oturum yayını,
-  20 sn zaman aşımı, ağ hatası metni sadeleştiriliyor.
+  45 sn zaman aşımı (2026-12-05'te 20 sn'den yükseltildi — Render ücretsiz katmanın
+  ~24 sn süren soğuk-başlangıcı eski değerden uzundu, istek sunucu yanıt vermeden
+  iptal ediliyordu), ağ hatası metni sadeleştiriliyor.
 
 ---
 

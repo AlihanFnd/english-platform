@@ -20,8 +20,17 @@ import { ORTAM, apiTabaniCoz } from '@/lib/yapilandirma';
  *     kadar bekler ve ekran "yükleniyor"da donar.
  */
 
-/** Tek bir istek en fazla bu kadar bekler. */
-const ZAMAN_ASIMI_MS = 20000;
+/**
+ * Tek bir istek en fazla bu kadar bekler.
+ *
+ * 45 sn: üretim API'si Render ücretsiz katmanda barınıyor ve inaktivite
+ * sonrası "uyur" — ölçülen soğuk-başlangıç süresi ~24 sn (2026-12-05).
+ * Önceki değer (20000) bundan KISAYDI: uyanma sırasında gelen her istek
+ * (özellikle kayıt/giriş) sunucu henüz yanıt vermeden iptal ediliyor ve
+ * kullanıcı "Sunucu yanıt vermedi" hatası görüyordu — sunucu aslında
+ * çalışıyordu, sadece istemci ondan önce vazgeçmişti.
+ */
+const ZAMAN_ASIMI_MS = 45000;
 
 /**
  * API taban adresi.
